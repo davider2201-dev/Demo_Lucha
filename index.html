@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGX - Lucha Extrema</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #0a0a0a;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-black text-white flex justify-center">
+
+    <!-- Contenedor Principal Estilo App Móvil -->
+    <div class="app-container w-full flex flex-col justify-between relative pb-24 border-x border-neutral-900">
+
+        <!-- Header / Barra Superior -->
+        <header class="p-4 border-b border-neutral-800 flex justify-between items-center sticky top-0 bg-black/95 backdrop-blur z-30">
+            <div class="flex items-center space-x-2">
+                <img src="Logo_NGX.PNG" alt="Logo NGX" class="w-10 h-10 object-contain rounded-lg bg-neutral-900 p-1 border border-neutral-800">
+                <span class="font-bold tracking-wider text-base uppercase">NGX Extremo</span>
+            </div>
+            <button onclick="alert('Plataforma oficial de la promotora NGX')" class="text-neutral-400 hover:text-white p-2">
+                <i class="fa-solid fa-circle-info text-xl"></i>
+            </button>
+        </header>
+
+        <!-- Contenido Principal Dinámico (Vistas) -->
+        <main class="p-4 flex-grow space-y-6">
+
+            <!-- VISTA 1: CARTELERA -->
+            <div id="vistaCartelera" class="tab-content active space-y-6">
+                <!-- Banner / Cartel Principal -->
+                <section class="space-y-2">
+                    <div class="flex justify-between items-center px-1">
+                        <h2 class="text-xs uppercase tracking-widest text-neutral-400 font-semibold">Próximo Evento</h2>
+                        <span class="text-xs bg-red-600 text-white font-bold px-2 py-0.5 rounded animate-pulse">TOCA EL CARTEL PARA PRECIOS</span>
+                    </div>
+                    
+                    <div onclick="abrirModalPrecios()" class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 shadow-lg relative group cursor-pointer">
+                        <img src="Cartelera.jpeg" alt="Cartelera Oficial NGX" class="w-full h-auto object-cover object-center group-hover:scale-[1.02] transition duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+                            <span class="text-xs bg-white text-black font-bold px-3 py-1.5 rounded-lg flex items-center space-x-1 shadow">
+                                <i class="fa-solid fa-ticket"></i>
+                                <span>Ver Costos de Boletos</span>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ubicación y Horarios -->
+                <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-xl space-y-3">
+                    <div class="flex items-center space-x-2 text-white font-bold text-sm border-b border-neutral-800 pb-2">
+                        <i class="fa-solid fa-location-dot text-red-500"></i>
+                        <span>Ubicación y Horarios</span>
+                    </div>
+                    
+                    <div class="space-y-2 text-xs text-neutral-300">
+                        <div>
+                            <strong class="text-white block">Salón Gimnasio Factores Mutuos</strong>
+                            <p class="text-neutral-400">C. Aramberri 514, Centro, 64000 Monterrey, N.L.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div class="bg-black/50 p-2 rounded border border-neutral-800">
+                                <span class="text-[10px] text-neutral-400 block uppercase">Acceso</span>
+                                <span class="font-bold text-white text-sm">7:00 PM</span>
+                            </div>
+                            <div class="bg-black/50 p-2 rounded border border-neutral-800">
+                                <span class="text-[10px] text-neutral-400 block uppercase">Comienza</span>
+                                <span class="font-bold text-white text-sm">8:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/W45CBgWc6g3FMZ6g8" target="_blank" class="w-full bg-neutral-800 hover:bg-neutral-700 text-white font-semibold py-2.5 rounded-lg transition text-xs flex items-center justify-center space-x-2 border border-neutral-700">
+                        <i class="fa-solid fa-map-location-dot text-red-400"></i>
+                        <span>Abrir ubicación en Google Maps</span>
+                    </a>
+                </div>
+
+                <!-- CARTELERA COMPLETA DESGLOSADA -->
+                <section class="space-y-3">
+                    <h3 class="text-xs uppercase tracking-widest text-neutral-400 font-semibold px-1">Cartelera Oficial (Toca una lucha para ver la historia)</h3>
+                    
+                    <!-- 1. DEATHMATCH ESTELAR -->
+                    <div onclick="abrirModalHistoria('Deathmatch Estelar', 'Aeroboy y Osiris vs. Sick Boy y Médico Brujo', 'Choque de alto impacto extremo donde la rivalidad ha llegado al límite. Aeroboy y Osiris buscan imponer su estilo a base de violencia con objetos prohibidos, pero la experiencia sanguinaria de Sick Boy y Médico Brujo en territorio extremo promete convertir el encordado en un verdadero campo de batalla.')" class="bg-neutral-900 border border-neutral-800 hover:border-red-600 transition rounded-xl p-3.5 space-y-2 cursor-pointer">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-red-500 uppercase tracking-wide">Deathmatch Estelar</span>
+                            <span class="text-[10px] bg-red-950 text-red-300 px-2 py-0.5 rounded border border-red-900">Ver Historia</span>
+                        </div>
+                        <p class="font-bold text-sm text-white">Aeroboy & Osiris <span class="text-neutral-500 font-normal">vs.</span> Sick Boy & Médico Brujo</p>
+                        <div class="flex items-center space-x-2 pt-1">
+                            <button onclick="event.stopPropagation(); abrirModalLuchador('Aeroboy', 'CLABE: 012345678901234567', 'BBVA')" class="text-[10px] bg-neutral-800 hover:bg-neutral-700 text-neutral-300 px-2 py-1 rounded border border-neutral-700">Propina Aeroboy</button>
+                            <button onclick="event.stopPropagation(); abrirModalLuchador('Osiris', 'CLABE: 987654321098765432', 'Mercado Pago')" class="text-[10px] bg-neutral-800 hover:bg-neutral-700 text-neutral-300 px-2 py-1 rounded border border-neutral-700">Propina Osiris</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. TAG TEAM MATCH SEMIFINAL -->
+                    <div onclick="abrirModalHistoria('Tag Team Match Semifinal', 'Paymon y Baby Xtreme vs. Bebote y Cowboy Jr', 'Una mezcla explosiva de juventud, agilidad y rudeza desmedida. Paymon y Baby Xtreme tendrán que volar y fajarse contra la fuerza bruta y el colmillo largo de Bebote y Cowboy Jr en un duelo de parejas que promete robarse la noche.')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-500 transition rounded-xl p-3.5 space-y-2 cursor-pointer">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-neutral-300 uppercase tracking-wide">Tag Team Match Semifinal</span>
+                            <span class="text-[10px] bg-neutral-800 text-neutral-300 px-2 py-0.5 rounded border border-neutral-700">Ver Historia</span>
+                        </div>
+                        <p class="font-bold text-sm text-white">Paymon & Baby Xtreme <span class="text-neutral-500 font-normal">vs.</span> Bebote & Cowboy Jr</p>
+                        <div class="flex items-center space-x-2 pt-1">
+                            <button onclick="event.stopPropagation(); abrirModalLuchador('Paymon', 'CLABE: 111122223333444455', 'BBVA')" class="text-[10px] bg-neutral-800 hover:bg-neutral-700 text-neutral-300 px-2 py-1 rounded border border-neutral-700">Propina Paymon</button>
+                            <button onclick="event.stopPropagation(); abrirModalLuchador('Baby Xtreme', 'CLABE: 222233334444555566', 'Santander')" class="text-[10px] bg-neutral-800 hover:bg-neutral-700 text-neutral-300 px-2 py-1 rounded border border-neutral-700">Propina Baby X.</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. 4 WAY DANCE -->
+                    <div onclick="abrirModalHistoria('4 Way Dance', 'Alberto Ríos vs. René Rocks vs. Madness vs. Enviado', 'Cuatro esquinas, estilos completamente distintos y cero tregua. Todos contra todos en busca de demostrar supremacía individual. En esta modalidad sin relevos, un descuido táctico o una traición momentánea puede definir al ganador.')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-500 transition rounded-xl p-3.5 space-y-2 cursor-pointer">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-neutral-300 uppercase tracking-wide">4 Way Dance</span>
+                            <span class="text-[10px] bg-neutral-800 text-neutral-300 px-2 py-0.5 rounded border border-neutral-700">Ver Historia</span>
+                        </div>
+                        <p class="font-bold text-xs text-white">Alberto Ríos vs. René Rocks vs. Madness vs. Enviado</p>
+                    </div>
+
+                    <!-- 4. 3 WAY DANCE -->
+                    <div onclick="abrirModalHistoria('3 Way Dance', 'Doragon vs. Kratoz vs. Destroyer Jr', 'Triangular de poder donde la velocidad de Doragon se mide ante la imponente fuerza física de Kratoz y la malicia en el ring de Destroyer Jr. Tres gladiadores y solo espacio para un triunfador absoluto.')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-500 transition rounded-xl p-3.5 space-y-2 cursor-pointer">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-neutral-300 uppercase tracking-wide">3 Way Dance</span>
+                            <span class="text-[10px] bg-neutral-800 text-neutral-300 px-2 py-0.5 rounded border border-neutral-700">Ver Historia</span>
+                        </div>
+                        <p class="font-bold text-xs text-white">Doragon vs. Kratoz vs. Destroyer Jr</p>
+                    </div>
+
+                    <!-- 5. LUCHA INICIAL -->
+                    <div onclick="abrirModalHistoria('Lucha Inicial', 'Vértigo + Darkness vs. Imperial + Baby Spyder', 'El talento joven abre las hostilidades calentando la lona con llaveo dinámico y lances a ras de lona. Vértigo y Darkness buscan consolidarse en la empresa frente al acoplado bando de Imperial y Baby Spyder.')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-500 transition rounded-xl p-3.5 space-y-2 cursor-pointer">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-neutral-300 uppercase tracking-wide">Lucha Inicial</span>
+                            <span class="text-[10px] bg-neutral-800 text-neutral-300 px-2 py-0.5 rounded border border-neutral-700">Ver Historia</span>
+                        </div>
+                        <p class="font-bold text-sm text-white">Vértigo & Darkness <span class="text-neutral-500 font-normal">vs.</span> Imperial & Baby Spyder</p>
+                    </div>
+                </section>
+
+                <!-- ZONA ESTRATÉGICA: ENCUESTA Y BUZÓN -->
+                <section class="space-y-4 pt-2">
+                    <!-- Encuesta Rápida -->
+                    <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-xl space-y-3">
+                        <div class="flex items-center space-x-2 text-white font-bold text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <span>¿Qué te pareció el evento?</span>
+                        </div>
+                        <p class="text-[11px] text-neutral-400">Califícano para seguir mejorando las funciones extremas:</p>
+                        <div class="flex justify-center space-x-3 py-1" id="estrellasEncuesta">
+                            <button onclick="calificarEvento(1)" class="text-neutral-600 hover:text-yellow-400 text-xl transition"><i class="fa-solid fa-star"></i></button>
+                            <button onclick="calificarEvento(2)" class="text-neutral-600 hover:text-yellow-400 text-xl transition"><i class="fa-solid fa-star"></i></button>
+                            <button onclick="calificarEvento(3)" class="text-neutral-600 hover:text-yellow-400 text-xl transition"><i class="fa-solid fa-star"></i></button>
+                            <button onclick="calificarEvento(4)" class="text-neutral-600 hover:text-yellow-400 text-xl transition"><i class="fa-solid fa-star"></i></button>
+                            <button onclick="calificarEvento(5)" class="text-neutral-600 hover:text-yellow-400 text-xl transition"><i class="fa-solid fa-star"></i></button>
+                        </div>
+                        <div id="mensajeGraciasEncuesta" class="hidden text-center text-xs text-green-400 font-bold">
+                            ¡Gracias por tu opinión! Tu voz hace más fuerte a NGX.
+                        </div>
+                    </div>
+
+                    <!-- Buzón de Sugerencias -->
+                    <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-xl space-y-3">
+                        <div class="flex items-center space-x-2 text-white font-bold text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-inbox text-red-500"></i>
+                            <span>Buzón de Sugerencias</span>
+                        </div>
+                        <p class="text-[11px] text-neutral-400">¿Qué luchadores te gustaría ver en la próxima cartelera o qué mejoras sugieres?</p>
+                        <textarea id="textoBuzon" rows="2" placeholder="Escribe tu sugerencia aquí..." class="w-full bg-black border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-red-600 resize-none"></textarea>
+                        <button onclick="enviarSugerencia()" class="w-full bg-neutral-800 hover:bg-neutral-700 text-white font-bold py-2 rounded-lg transition text-xs border border-neutral-700 flex items-center justify-center space-x-1">
+                            <i class="fa-solid fa-paper-plane text-red-400"></i>
+                            <span>Enviar al Comité NGX</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Dinámica de Recompensa -->
+                <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-xl space-y-2">
+                    <div class="flex items-center space-x-2 text-white font-bold text-sm">
+                        <i class="fa-solid fa-gift text-red-500"></i>
+                        <span>¡Gana 5% de Descuento y Rifa de Merch!</span>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        Envía tu captura de transferencia por mensaje directo a nuestras redes sociales para hacer válida tu recompensa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VISTA 2: TIENDA EN LÍNEA -->
+            <div id="vistaTienda" class="tab-content space-y-4">
+                <div class="space-y-1">
+                    <h2 class="text-sm uppercase tracking-widest text-neutral-400 font-semibold">Tienda Oficial NGX</h2>
+                    <p class="text-xs text-neutral-500">Lleva la pasión del estilo extremo contigo. Aparta en línea y recoge sin filas en la función.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex space-x-3 items-center">
+                        <div class="w-20 h-20 bg-neutral-800 rounded-lg flex items-center justify-center text-red-500 text-2xl border border-neutral-700 shrink-0">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <span class="text-[10px] bg-red-950 text-red-300 px-1.5 py-0.5 rounded">Edición Limitada</span>
+                            <h4 class="font-bold text-sm text-white">Playera Oficial NGX Hardcore</h4>
+                            <p class="text-xs text-neutral-400">100% Algodón peinado. Tallas S a XXL.</p>
+                            <div class="flex justify-between items-center pt-1">
+                                <span class="font-bold text-white text-sm">$300 MXN</span>
+                                <button onclick="comprarMerch('Playera Oficial NGX Hardcore', '$300 MXN')" class="bg-white text-black text-xs font-bold px-3 py-1.5 rounded hover:bg-neutral-200 transition">
+                                    Comprar / Apartar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex space-x-3 items-center">
+                        <div class="w-20 h-20 bg-neutral-800 rounded-lg flex items-center justify-center text-red-500 text-2xl border border-neutral-700 shrink-0">
+                            <i class="fa-solid fa-vest"></i>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <span class="text-[10px] bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded">Invierno / Arena</span>
+                            <h4 class="font-bold text-sm text-white">Sudadera con Gorro (Hoodie)</h4>
+                            <p class="text-xs text-neutral-400">Color negro con serigrafía de alta durabilidad.</p>
+                            <div class="flex justify-between items-center pt-1">
+                                <span class="font-bold text-white text-sm">$600 MXN</span>
+                                <button onclick="comprarMerch('Sudadera Hoodie NGX', '$600 MXN')" class="bg-white text-black text-xs font-bold px-3 py-1.5 rounded hover:bg-neutral-200 transition">
+                                    Comprar / Apartar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex space-x-3 items-center">
+                        <div class="w-20 h-20 bg-neutral-800 rounded-lg flex items-center justify-center text-red-500 text-2xl border border-neutral-700 shrink-0">
+                            <i class="fa-solid fa-chess-rook"></i>
+                        </div>
+                        <div class="flex-grow space-y-1">
+                            <span class="text-[10px] bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded">Coleccionable</span>
+                            <h4 class="font-bold text-sm text-white">Figura Estilizada Luchador</h4>
+                            <p class="text-xs text-neutral-400">Edición conmemorativa pintada a mano.</p>
+                            <div class="flex justify-between items-center pt-1">
+                                <span class="font-bold text-white text-sm">$450 MXN</span>
+                                <button onclick="comprarMerch('Figura Coleccionable NGX', '$450 MXN')" class="bg-white text-black text-xs font-bold px-3 py-1.5 rounded hover:bg-neutral-200 transition">
+                                    Comprar / Apartar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 3: SNACKS ARENA -->
+            <div id="vistaSnacks" class="tab-content space-y-4">
+                <div class="space-y-1">
+                    <h2 class="text-sm uppercase tracking-widest text-neutral-400 font-semibold">Antojos de Arena</h2>
+                    <p class="text-xs text-neutral-500">Preordena tus alimentos y bebidas para disfrutar la función sin hacer filas en la concesión.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex justify-between items-center">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-base">🧀</span>
+                                <h4 class="font-bold text-sm text-white">Nachos con Queso y Jalapeño</h4>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Crujientes totopos con abundante queso fundido y rodajas de chile.</p>
+                            <span class="font-bold text-white text-xs block pt-1">$65 MXN</span>
+                        </div>
+                        <button onclick="ordenarSnack('Nachos con Queso y Jalapeño', '$65 MXN')" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg transition shrink-0">
+                            <i class="fa-solid fa-plus"></i> Pedir
+                        </button>
+                    </div>
+
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex justify-between items-center">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-base">🥔</span>
+                                <h4 class="font-bold text-sm text-white">Papas Preparadas</h4>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Papas botaneras con cueritos, salsa chamoy, limón y valentina.</p>
+                            <span class="font-bold text-white text-xs block pt-1">$50 MXN</span>
+                        </div>
+                        <button onclick="ordenarSnack('Papas Preparadas', '$50 MXN')" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg transition shrink-0">
+                            <i class="fa-solid fa-plus"></i> Pedir
+                        </button>
+                    </div>
+
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex justify-between items-center">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-base">🍔</span>
+                                <h4 class="font-bold text-sm text-white">Hamburguesa Ruda con Papas</h4>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Carne a la parrilla, queso americano, tocino y aderezo de la casa.</p>
+                            <span class="font-bold text-white text-xs block pt-1">$95 MXN</span>
+                        </div>
+                        <button onclick="ordenarSnack('Hamburguesa Ruda con Papas', '$95 MXN')" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg transition shrink-0">
+                            <i class="fa-solid fa-plus"></i> Pedir
+                        </button>
+                    </div>
+
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex justify-between items-center">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-base">🍺</span>
+                                <h4 class="font-bold text-sm text-white">Cerveza Helada (Lata 355ml)</h4>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Bien fría para el calor de la batalla extrema.</p>
+                            <span class="font-bold text-white text-xs block pt-1">$45 MXN</span>
+                        </div>
+                        <button onclick="ordenarSnack('Cerveza Helada 355ml', '$45 MXN')" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg transition shrink-0">
+                            <i class="fa-solid fa-plus"></i> Pedir
+                        </button>
+                    </div>
+
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 flex justify-between items-center">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-base">🥤</span>
+                                <h4 class="font-bold text-sm text-white">Refresco / Agua Embotellada</h4>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Sabor a elegir (Cola, Manzana, Naranja o Agua natural).</p>
+                            <span class="font-bold text-white text-xs block pt-1">$30 MXN</span>
+                        </div>
+                        <button onclick="ordenarSnack('Refresco o Agua', '$30 MXN')" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3 py-2 rounded-lg transition shrink-0">
+                            <i class="fa-solid fa-plus"></i> Pedir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 4: ROSTER -->
+            <div id="vistaRoster" class="tab-content space-y-4">
+                <div class="space-y-1">
+                    <h2 class="text-sm uppercase tracking-widest text-neutral-400 font-semibold">Roster Oficial</h2>
+                    <p class="text-xs text-neutral-500">Conoce a los gladiadores independientes del circuito nacional. Toca a cualquiera para apoyarlo de forma directa.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div onclick="abrirModalLuchador('Aeroboy', 'CLABE: 012345678901234567', 'BBVA')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-600 transition p-3 rounded-xl flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center font-bold text-red-500 border border-neutral-700">
+                                <i class="fa-solid fa-skull"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Aeroboy</h4>
+                                <span class="text-[10px] bg-red-950 text-red-300 px-1.5 py-0.5 rounded">Extremo / Aéreo</span>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-white text-black font-bold px-2.5 py-1.5 rounded flex items-center space-x-1">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span>Propina</span>
+                        </span>
+                    </div>
+
+                    <div onclick="abrirModalLuchador('Sick Boy', 'CLABE: 456789012345678901', 'Santander')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-600 transition p-3 rounded-xl flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center font-bold text-red-500 border border-neutral-700">
+                                <i class="fa-solid fa-mask"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Sick Boy</h4>
+                                <span class="text-[10px] bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded">Deathmatch Specialist</span>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-white text-black font-bold px-2.5 py-1.5 rounded flex items-center space-x-1">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span>Propina</span>
+                        </span>
+                    </div>
+
+                    <div onclick="abrirModalLuchador('Paymon', 'CLABE: 111122223333444455', 'BBVA')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-600 transition p-3 rounded-xl flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center font-bold text-red-500 border border-neutral-700">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Paymon</h4>
+                                <span class="text-[10px] bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded">Estilo Recio / Hardcore</span>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-white text-black font-bold px-2.5 py-1.5 rounded flex items-center space-x-1">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span>Propina</span>
+                        </span>
+                    </div>
+
+                    <div onclick="abrirModalLuchador('Baby Xtreme', 'CLABE: 222233334444555566', 'Mercado Pago')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-600 transition p-3 rounded-xl flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center font-bold text-red-500 border border-neutral-700">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Baby Xtreme</h4>
+                                <span class="text-[10px] bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded">Alto Impacto</span>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-white text-black font-bold px-2.5 py-1.5 rounded flex items-center space-x-1">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span>Propina</span>
+                        </span>
+                    </div>
+
+                    <div onclick="abrirModalLuchador('Kratoz', 'CLABE: 777788889999000011', 'HSBC')" class="bg-neutral-900 border border-neutral-800 hover:border-neutral-600 transition p-3 rounded-xl flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center font-bold text-red-500 border border-neutral-700">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Kratoz</h4>
+                                <span class="text-[10px] bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded">Powerhouse / Strong Style</span>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-white text-black font-bold px-2.5 py-1.5 rounded flex items-center space-x-1">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span>Propina</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 5: PREMIOS -->
+            <div id="vistaPremios" class="tab-content space-y-4">
+                <div class="space-y-1">
+                    <h2 class="text-sm uppercase tracking-widest text-neutral-400 font-semibold">Términos de Promoción</h2>
+                    <p class="text-xs text-neutral-500">Gana beneficios exclusivos apoyando al talento independiente.</p>
+                </div>
+
+                <div class="bg-neutral-900 border border-neutral-800 p-4 rounded-xl space-y-3 text-xs text-neutral-300">
+                    <div class="flex items-center space-x-2 text-white font-bold">
+                        <i class="fa-solid fa-percent text-red-500"></i>
+                        <span>5% de Descuento en Taquilla</span>
+                    </div>
+                    <p class="leading-relaxed">
+                        Cualquier transferencia de propina digital realizada a los luchadores te otorga un descuento directo al comprar tus entradas físicas o apartar en preventa.
+                    </p>
+                    <div class="border-t border-neutral-800 pt-3 space-y-1">
+                        <span class="font-bold text-white block">Instrucciones:</span>
+                        <p class="text-neutral-400">Toma screenshot de tu comprobante bancario y envíalo mediante mensaje directo (DM) a las redes sociales oficiales de la promotora.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Menú Inferior Fijo de Navegación -->
+        <nav class="absolute bottom-0 left-0 right-0 bg-black/95 border-t border-neutral-800 grid grid-cols-5 py-2.5 px-1 text-center z-30">
+            <button onclick="cambiarTab('cartelera')" id="btnTabCartelera" class="flex flex-col items-center text-white space-y-0.5 transition">
+                <i class="fa-solid fa-calendar-days text-base"></i>
+                <span class="text-[9px] uppercase font-semibold">Cartelera</span>
+            </button>
+            <button onclick="cambiarTab('tienda')" id="btnTabTienda" class="flex flex-col items-center text-neutral-500 hover:text-white space-y-0.5 transition">
+                <i class="fa-solid fa-shirt text-base"></i>
+                <span class="text-[9px] uppercase font-semibold">Tienda</span>
+            </button>
+            <button onclick="cambiarTab('snacks')" id="btnTabSnacks" class="flex flex-col items-center text-neutral-500 hover:text-white space-y-0.5 transition">
+                <i class="fa-solid fa-burger text-base"></i>
+                <span class="text-[9px] uppercase font-semibold">Snacks</span>
+            </button>
+            <button onclick="cambiarTab('roster')" id="btnTabRoster" class="flex flex-col items-center text-neutral-500 hover:text-white space-y-0.5 transition">
+                <i class="fa-solid fa-users text-base"></i>
+                <span class="text-[9px] uppercase font-semibold">Roster</span>
+            </button>
+            <button onclick="cambiarTab('premios')" id="btnTabPremios" class="flex flex-col items-center text-neutral-500 hover:text-white space-y-0.5 transition">
+                <i class="fa-solid fa-ticket text-base"></i>
+                <span class="text-[9px] uppercase font-semibold">Premios</span>
+            </button>
+        </nav>
+
+        <!-- MODAL 1: Precios Oficiales de Boletos -->
+        <div id="modalPrecios" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-neutral-900 border border-neutral-800 w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+                    <h3 class="font-bold text-base text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-ticket text-red-500"></i>
+                        <span>Costos de Boletos</span>
+                    </h3>
+                    <button onclick="cerrarModalPrecios()" class="text-neutral-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between bg-black/40 p-3 rounded-lg border border-neutral-800">
+                        <span class="text-neutral-300 font-semibold">1ra Fila</span>
+                        <span class="font-bold text-white">$500 MXN</span>
+                    </div>
+                    <div class="flex justify-between bg-black/40 p-3 rounded-lg border border-neutral-800">
+                        <span class="text-neutral-300 font-semibold">2da Fila</span>
+                        <span class="font-bold text-white">$450 MXN</span>
+                    </div>
+                    <div class="flex justify-between bg-black/40 p-3 rounded-lg border border-neutral-800">
+                        <span class="text-neutral-300 font-semibold">3ra Fila</span>
+                        <span class="font-bold text-white">$350 MXN</span>
+                    </div>
+                    <div class="flex justify-between bg-black/40 p-3 rounded-lg border border-neutral-800">
+                        <span class="text-neutral-300 font-semibold">General</span>
+                        <span class="font-bold text-white">$250 MXN</span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-neutral-400 text-center italic">
+                    * Apoya a cualquier luchador con propina digital y recibe un 5% de descuento en tu entrada.
+                </p>
+
+                <button onclick="cerrarModalPrecios()" class="w-full bg-white text-black font-bold py-3 rounded-xl hover:bg-neutral-200 transition text-sm">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL 2: Historia / Narrativa de la Lucha -->
+        <div id="modalHistoria" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-neutral-900 border border-neutral-800 w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-start border-b border-neutral-800 pb-3">
+                    <div>
+                        <span id="historiaTipo" class="text-[10px] uppercase font-bold text-red-500 tracking-widest">Tipo de Lucha</span>
+                        <h3 id="historiaEncuentro" class="font-bold text-base text-white">Protagonistas</h3>
+                    </div>
+                    <button onclick="cerrarModalHistoria()" class="text-neutral-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="bg-black/50 p-4 rounded-xl border border-neutral-800 space-y-2">
+                    <h4 class="text-xs font-bold text-neutral-300 uppercase"><i class="fa-solid fa-book-open text-yellow-500 mr-1"></i> Antecedentes y Rivalidad</h4>
+                    <p id="historiaTexto" class="text-xs text-neutral-300 leading-relaxed">
+                        Texto de narrativa...
+                    </p>
+                </div>
+
+                <button onclick="cerrarModalHistoria()" class="w-full bg-white text-black font-bold py-3 rounded-xl hover:bg-neutral-200 transition text-sm">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL 3: Datos de Propina del Luchador -->
+        <div id="modalLuchador" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-neutral-900 border border-neutral-800 w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-6 space-y-5">
+                
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 id="modalNombre" class="font-bold text-lg text-white">Nombre Luchador</h3>
+                        <p class="text-xs text-neutral-400">Apoyo Directo SPEI</p>
+                    </div>
+                    <button onclick="cerrarModalLuchador()" class="text-neutral-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="bg-black p-4 rounded-xl border border-neutral-800 space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-neutral-400">Banco:</span>
+                        <span id="modalBanco" class="font-bold text-white">BBVA</span>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-[10px] text-neutral-400 uppercase tracking-wider">CLABE Interbancaria</span>
+                        <div class="flex items-center justify-between bg-neutral-900 p-2.5 rounded-lg border border-neutral-800">
+                            <span id="modalClabe" class="font-mono text-sm tracking-wider text-white">0000000000000000</span>
+                            <button onclick="copiarClabe()" class="bg-white text-black text-xs font-bold px-3 py-1.5 rounded hover:bg-neutral-200 transition flex items-center space-x-1">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-neutral-300 space-y-2 bg-neutral-800/50 p-3 rounded-xl border border-neutral-700/50">
+                    <p class="font-bold text-white"><i class="fa-solid fa-circle-exclamation text-yellow-500 mr-1"></i> Instrucciones:</p>
+                    <ol class="list-decimal list-inside space-y-1 text-neutral-400">
+                        <li>Transfiere desde tu app bancaria.</li>
+                        <li>Toma captura del comprobante.</li>
+                        <li>Mándala por DM a la promotora para tu <strong>5% de descuento</strong>.</li>
+                    </ol>
+                </div>
+
+                <button onclick="cerrarModalLuchador()" class="w-full bg-white text-black font-bold py-3 rounded-xl hover:bg-neutral-200 transition text-sm">
+                    Entendido
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts de Control -->
+    <script>
+        // Sistema de Pestañas (Tabs)
+        function cambiarTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(el => {
+                el.classList.remove('text-white');
+                el.classList.add('text-neutral-500');
+            });
+
+            const tabs = ['cartelera', 'tienda', 'snacks', 'roster', 'premios'];
+            tabs.forEach(t => {
+                if(tabName === t) {
+                    document.getElementById('vista' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('active');
+                    document.getElementById('btnTab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('text-white');
+                    document.getElementById('btnTab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove('text-neutral-500');
+                }
+            });
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Precios Boletos
+        function abrirModalPrecios() { document.getElementById('modalPrecios').classList.remove('hidden'); }
+        function cerrarModalPrecios() { document.getElementById('modalPrecios').classList.add('hidden'); }
+
+        // Historia de la Lucha
+        function abrirModalHistoria(tipo, encuentro, historia) {
+            document.getElementById('historiaTipo').innerText = tipo;
+            document.getElementById('historiaEncuentro').innerText = encuentro;
+            document.getElementById('historiaTexto').innerText = historia;
+            document.getElementById('modalHistoria').classList.remove('hidden');
+        }
+        function cerrarModalHistoria() { document.getElementById('modalHistoria').classList.add('hidden'); }
+
+        // Propina del Luchador
+        function abrirModalLuchador(nombre, clabe, banco) {
+            document.getElementById('modalNombre').innerText = nombre;
+            document.getElementById('modalClabe').innerText = clabe;
+            document.getElementById('modalBanco').innerText = banco;
+            document.getElementById('modalLuchador').classList.remove('hidden');
+        }
+        function cerrarModalLuchador() { document.getElementById('modalLuchador').classList.add('hidden'); }
+
+        // Copiar CLABE
+        function copiarClabe() {
+            const clabeTexto = document.getElementById('modalClabe').innerText;
+            navigator.clipboard.writeText(clabeTexto).then(() => {
+                alert('¡CLABE copiada al portapapeles!');
+            });
+        }
+
+        // Acciones de Tienda y Snacks
+        function comprarMerch(articulo, precio) {
+            alert(`¡Has seleccionado "${articulo}" (${precio})!\n\nEnvía captura de tu apartado o pago por DM a nuestras redes sociales para confirmar tu talla y entrega en la función.`);
+        }
+
+        function ordenarSnack(snack, precio) {
+            alert(`¡Preorden exitosa de "${snack}" (${precio})!\n\nPreséntate en la barra de snacks de la arena mostrando tu pantalla o nombre para recoger tu pedido sin hacer fila.`);
+        }
+
+        // Funciones de Encuesta y Buzón
+        function calificarEvento(estrellas) {
+            const botones = document.querySelectorAll('#estrellasEncuesta button');
+            botones.forEach((btn, index) => {
+                if(index < estrellas) {
+                    btn.classList.add('text-yellow-400');
+                    btn.classList.remove('text-neutral-600');
+                } else {
+                    btn.classList.remove('text-yellow-400');
+                    btn.classList.add('text-neutral-600');
+                }
+            });
+            document.getElementById('mensajeGraciasEncuesta').classList.remove('hidden');
+        }
+
+        function enviarSugerencia() {
+            const texto = document.getElementById('textoBuzon').value.trim();
+            if(texto === "") {
+                alert("Por favor escribe tu sugerencia antes de enviarla.");
+                return;
+            }
+            alert("¡Gracias por tu mensaje! Tu sugerencia ha sido enviada al comité organizador de NGX.");
+            document.getElementById('textoBuzon').value = "";
+        }
+    </script>
+</body>
+</html>
